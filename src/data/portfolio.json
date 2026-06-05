@@ -1,0 +1,190 @@
+{
+  "hero": {
+    "greeting": "Hello, I am Nikshitha Guddheti",
+    "title": "Building Intelligent Systems.",
+    "subtitle": "AI/ML Engineer | Machine Learning | Deep Learning | GenAI | Full Stack Developer",
+    "resumeUrl": "#"
+  },
+  "about": {
+    "title": "Engineering Intelligence",
+    "paragraphs": [
+      "I am a passionate AI/ML Engineer dedicated to building systems that learn, adapt, and solve complex problems. My journey operates at the intersection of rigorous research and scalable software engineering.",
+      "From designing deep neural networks to deploying resilient full-stack applications, I focus on bridging the gap between theoretical machine learning and production-ready products."
+    ],
+    "interests": [
+      "Machine Learning",
+      "Deep Learning",
+      "Computer Vision",
+      "Generative AI",
+      "Full Stack Development",
+      "Agentic AI"
+    ]
+  },
+  "skillGroups": [
+    {
+      "title": "Programming",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "SQL"
+      ]
+    },
+    {
+      "title": "AI & Machine Learning",
+      "skills": [
+        "Machine Learning",
+        "Deep Learning",
+        "CNNs",
+        "LLMs & RAG",
+        "NLP"
+      ]
+    },
+    {
+      "title": "Frameworks & Tools",
+      "skills": [
+        "TensorFlow",
+        "PyTorch",
+        "FastAPI",
+        "React",
+        "OpenCV",
+        "Scikit-learn",
+        "Git"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "StyleSift",
+      "description": "AI Fashion Compatibility & Outfit Recommendation System using CNNs to analyze clothing, detect styles, and recommend compatible outfits.",
+      "category": "AI/ML",
+      "tags": [
+        "Python",
+        "CNN",
+        "TensorFlow",
+        "OpenCV",
+        "FastAPI"
+      ],
+      "gradient": "from-blue-600/20 to-purple-600/20",
+      "codeUrl": "#",
+      "demoUrl": "#"
+    },
+    {
+      "id": 2,
+      "title": "Retail Demand Forecasting",
+      "description": "ML system predicting product demand using seasonality, trends, and competitor insights to optimize inventory.",
+      "category": "AI/ML",
+      "tags": [
+        "Python",
+        "XGBoost",
+        "LSTM",
+        "Pandas",
+        "FastAPI"
+      ],
+      "gradient": "from-emerald-600/20 to-teal-600/20",
+      "codeUrl": "#",
+      "demoUrl": "#"
+    },
+    {
+      "id": 3,
+      "title": "AI Placement Assistant",
+      "description": "Intelligent AI assistant helping students with placement prep, guidance, and tailored recommendations.",
+      "category": "Full Stack",
+      "tags": [
+        "Python",
+        "LLM",
+        "FastAPI",
+        "React"
+      ],
+      "gradient": "from-orange-600/20 to-red-600/20",
+      "codeUrl": "#",
+      "demoUrl": "#"
+    },
+    {
+      "id": 1780663146643,
+      "title": "My Dynamic GenAI Project",
+      "description": "An end-to-end agentic AI project built during the verification test.",
+      "category": "AI/ML",
+      "tags": [
+        "Python",
+        "FastAPI"
+      ],
+      "gradient": "from-blue-600/20 to-purple-600/20",
+      "codeUrl": "#",
+      "demoUrl": "#"
+    }
+  ],
+  "timeline": [
+    {
+      "title": "Web Development",
+      "period": "The Beginning",
+      "description": "HTML/CSS/JS basics, building first web applications and understanding the frontend landscape.",
+      "icon": "Terminal"
+    },
+    {
+      "title": "Python Core",
+      "period": "Foundations",
+      "description": "Deep dive into Python programming, data structures, algorithms, and software design patterns.",
+      "icon": "Code"
+    },
+    {
+      "title": "Machine Learning",
+      "period": "Data Science",
+      "description": "Supervised/unsupervised learning, model training, feature engineering, and evaluation metrics.",
+      "icon": "Brain"
+    },
+    {
+      "title": "Deep Learning",
+      "period": "Neural Networks",
+      "description": "Architecting CNNs, RNNs, and exploring early Transformer models using TensorFlow and PyTorch.",
+      "icon": "Network"
+    },
+    {
+      "title": "Generative AI",
+      "period": "Modern Era",
+      "description": "Working with LLMs, prompt engineering, fine-tuning models, and building RAG pipelines.",
+      "icon": "Cpu"
+    },
+    {
+      "title": "Agentic AI",
+      "period": "Present",
+      "description": "Designing multi-agent systems, autonomous pipelines, tool use, and complex orchestration.",
+      "icon": "Settings"
+    }
+  ],
+  "achievements": [
+    {
+      "id": 1,
+      "value": 10,
+      "suffix": "+",
+      "label": "AI Projects Built",
+      "description": "End-to-end AI/ML systems from research to production-ready deployment.",
+      "color": "#06b6d4",
+      "icon": "Brain"
+    },
+    {
+      "id": 2,
+      "value": 15,
+      "suffix": "+",
+      "label": "Technologies Learned",
+      "description": "From core Python and ML frameworks to modern GenAI and agentic toolchains.",
+      "color": "#a855f7",
+      "icon": "Code2"
+    },
+    {
+      "id": 3,
+      "value": 100,
+      "suffix": "+",
+      "label": "Problems Solved",
+      "description": "Algorithmic challenges, model debugging, and real-world system design problems.",
+      "color": "#f59e0b",
+      "icon": "Trophy"
+    }
+  ],
+  "contact": {
+    "email": "nikshithaguddheti@gnail.com",
+    "linkedin": "https://www.linkedin.com/in/nikshitha-guddheti-875358333?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "github": "https://github.com/Nikshitha33",
+    "resumeUrl": "#"
+  }
+}
