@@ -67,12 +67,11 @@ export default function Hero() {
           </a>
           <a
             href={hero.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            download="Nikshitha_Guddheti_Resume.pdf"
             className="flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/10 px-8 py-4 rounded-full font-medium transition-all w-full sm:w-auto justify-center"
           >
             <Download size={18} />
-            Resume
+            Download Resume
           </a>
           <a
             href="#contact"

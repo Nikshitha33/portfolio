@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { 
   Save, LogOut, ArrowLeft, Plus, Trash2, ShieldAlert,
@@ -16,9 +16,10 @@ export default function AdminDashboard() {
   const [loginError, setLoginError] = useState("");
   const [saveStatus, setSaveStatus] = useState<{ type: "success" | "error" | null; message: string }>({ type: null, message: "" });
   const [isSaving, setIsSaving] = useState(false);
+  const [dataLoaded, setDataLoaded] = useState(false);
 
   // Load editable data state from global context
-  const { data: contextData, updateData } = usePortfolio();
+  const { data: contextData, updateData, saveData } = usePortfolio();
   const [data, setData] = useState(() => {
     return contextData || {
       hero: { greeting: "", title: "", subtitle: "", resumeUrl: "#" },
@@ -30,6 +31,14 @@ export default function AdminDashboard() {
       contact: { email: "", github: "", linkedin: "", resumeUrl: "#" }
     };
   });
+
+  // Sync local state when context data finishes loading asynchronously
+  useEffect(() => {
+    if (contextData && !dataLoaded) {
+      setData(contextData);
+      setDataLoaded(true);
+    }
+  }, [contextData, dataLoaded]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,30 +61,23 @@ export default function AdminDashboard() {
     setIsSaving(true);
     setSaveStatus({ type: null, message: "" });
     try {
-      const response = await fetch("/api/save-portfolio", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": localStorage.getItem("portfolio_admin_auth") || ""
-        },
-        body: JSON.stringify(data)
-      });
-
-      if (response.ok) {
-        setSaveStatus({ type: "success", message: "Portfolio successfully saved and written to disk!" });
-        // Update the global context state!
-        updateData(data);
-      } else {
-        const errData = await response.json();
-        throw new Error(errData.error || "Failed to save portfolio changes.");
-      }
+      // Save to localStorage — works without a backend server
+      saveData(data);
+      setSaveStatus({ type: "success", message: "Portfolio saved! Changes are live on the site and will persist after refresh." });
     } catch (err: any) {
       setSaveStatus({ 
         type: "error", 
-        message: err.message || "Failed to save. You might be running the production build. Download the JSON below to apply changes manually." 
+        message: err.message || "Failed to save changes."
       });
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handleReset = () => {
+    if (window.confirm("Reset ALL portfolio data to the original defaults? This cannot be undone.")) {
+      localStorage.removeItem("portfolio_custom_data");
+      window.location.reload();
     }
   };
 
@@ -316,13 +318,19 @@ export default function AdminDashboard() {
             </button>
           ))}
 
-          {/* Backup / Download button */}
-          <div className="pt-6">
+          {/* Backup / Download + Reset buttons */}
+          <div className="pt-6 space-y-2">
             <button
               onClick={downloadJson}
               className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.06] hover:border-white/20 text-gray-300 text-xs font-mono transition-all"
             >
               <FileJson size={14} /> Download backup JSON
+            </button>
+            <button
+              onClick={handleReset}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-red-500/5 border border-red-500/20 hover:bg-red-500/10 text-red-400 text-xs font-mono transition-all"
+            >
+              Reset to Defaults
             </button>
           </div>
         </aside>
@@ -369,6 +377,36 @@ export default function AdminDashboard() {
                       className="w-full px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-primary/50 text-sm font-mono"
                     />
                   </div>
+                </div>
+                {/* Resume File Upload */}
+                <div className="p-4 rounded-xl bg-primary/5 border border-primary/20">
+                  <label className="block text-xs font-mono text-primary uppercase tracking-wider mb-2">Upload Resume PDF</label>
+                  <p className="text-xs text-gray-400 mb-3">Upload your resume PDF file. It will be stored in the browser and linked to the Download Resume button.</p>
+                  <input
+                    type="file"
+                    accept="application/pdf"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const reader = new FileReader();
+                      reader.onload = (ev) => {
+                        const dataUrl = ev.target?.result as string;
+                        updateHero("resumeUrl", dataUrl);
+                        setData(prev => ({
+                          ...prev!,
+                          hero: { ...prev!.hero, resumeUrl: dataUrl },
+                          contact: { ...prev!.contact, resumeUrl: dataUrl }
+                        }));
+                      };
+                      reader.readAsDataURL(file);
+                    }}
+                    className="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary/20 file:text-primary hover:file:bg-primary/30 cursor-pointer"
+                  />
+                  {data.hero.resumeUrl && data.hero.resumeUrl.startsWith("data:") && (
+                    <p className="text-xs text-emerald-400 mt-2 flex items-center gap-1.5">
+                      <CheckCircle2 size={12} /> Resume uploaded successfully — click Save Changes to activate.
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-xs text-gray-400 mb-1.5">Main Title Highlight</label>

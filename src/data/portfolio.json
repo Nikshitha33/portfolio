@@ -3,7 +3,7 @@
     "greeting": "Hello, I am Nikshitha Guddheti",
     "title": "Building Intelligent Systems.",
     "subtitle": "AI/ML Engineer | Machine Learning | Deep Learning | GenAI | Full Stack Developer",
-    "resumeUrl": "#"
+    "resumeUrl": "/resume.pdf"
   },
   "about": {
     "title": "Engineering Intelligence",
@@ -56,61 +56,81 @@
     {
       "id": 1,
       "title": "StyleSift",
-      "description": "AI Fashion Compatibility & Outfit Recommendation System using CNNs to analyze clothing, detect styles, and recommend compatible outfits.",
+      "description": "AI Fashion Compatibility & Outfit Recommendation System using CNNs to analyze clothing, detect styles, and recommend compatible outfits based on color harmony and style matching.",
       "category": "AI/ML",
-      "tags": [
-        "Python",
-        "CNN",
-        "TensorFlow",
-        "OpenCV",
-        "FastAPI"
-      ],
+      "tags": ["Python", "CNN", "TensorFlow", "OpenCV", "FastAPI"],
       "gradient": "from-blue-600/20 to-purple-600/20",
-      "codeUrl": "#",
+      "codeUrl": "https://github.com/Nikshitha33",
       "demoUrl": "#"
     },
     {
       "id": 2,
       "title": "Retail Demand Forecasting",
-      "description": "ML system predicting product demand using seasonality, trends, and competitor insights to optimize inventory.",
+      "description": "ML system predicting product demand using seasonality, trends, and competitor insights to optimize inventory and reduce overstock by 30%.",
       "category": "AI/ML",
-      "tags": [
-        "Python",
-        "XGBoost",
-        "LSTM",
-        "Pandas",
-        "FastAPI"
-      ],
+      "tags": ["Python", "XGBoost", "LSTM", "Pandas", "FastAPI"],
       "gradient": "from-emerald-600/20 to-teal-600/20",
-      "codeUrl": "#",
+      "codeUrl": "https://github.com/Nikshitha33",
       "demoUrl": "#"
     },
     {
       "id": 3,
-      "title": "AI Placement Assistant",
-      "description": "Intelligent AI assistant helping students with placement prep, guidance, and tailored recommendations.",
+      "title": "AI Placement Assistant (PrepAI)",
+      "description": "Full-stack intelligent assistant helping students with placement preparation — mock interviews, resume reviews, and tailored roadmaps powered by LLMs.",
       "category": "Full Stack",
-      "tags": [
-        "Python",
-        "LLM",
-        "FastAPI",
-        "React"
-      ],
+      "tags": ["Python", "LLM", "FastAPI", "React", "MongoDB"],
       "gradient": "from-orange-600/20 to-red-600/20",
-      "codeUrl": "#",
+      "codeUrl": "https://github.com/Nikshitha33",
       "demoUrl": "#"
     },
     {
-      "id": 1780663146643,
-      "title": "My Dynamic GenAI Project",
-      "description": "An end-to-end agentic AI project built during the verification test.",
+      "id": 4,
+      "title": "PricePulse",
+      "description": "Real-time price intelligence platform that tracks competitor pricing, detects anomalies, and delivers actionable insights via a live dashboard and automated alerts.",
+      "category": "Full Stack",
+      "tags": ["Python", "FastAPI", "React", "WebSockets", "PostgreSQL"],
+      "gradient": "from-yellow-600/20 to-orange-600/20",
+      "codeUrl": "https://github.com/Nikshitha33",
+      "demoUrl": "#"
+    },
+    {
+      "id": 5,
+      "title": "WSN AI Routing Agent",
+      "description": "Explainable AI agent for Wireless Sensor Networks that dynamically selects between traditional and RL-based routing frameworks using a weighted scoring model (70% performance, 30% suitability).",
       "category": "AI/ML",
-      "tags": [
-        "Python",
-        "FastAPI"
-      ],
-      "gradient": "from-blue-600/20 to-purple-600/20",
-      "codeUrl": "#",
+      "tags": ["Python", "Reinforcement Learning", "NS3", "Multi-Agent"],
+      "gradient": "from-cyan-600/20 to-blue-600/20",
+      "codeUrl": "https://github.com/Nikshitha33",
+      "demoUrl": "#"
+    },
+    {
+      "id": 6,
+      "title": "MAESTRO",
+      "description": "Multi-Agent Edge Computing Orchestration System using deep reinforcement learning to optimize task offloading across heterogeneous edge nodes, reducing latency by up to 40%.",
+      "category": "AI/ML",
+      "tags": ["Python", "Deep RL", "Edge Computing", "PyTorch", "Multi-Agent"],
+      "gradient": "from-purple-600/20 to-pink-600/20",
+      "codeUrl": "https://github.com/Nikshitha33",
+      "demoUrl": "#"
+    },
+    {
+      "id": 7,
+      "title": "Smart Health Monitor",
+      "description": "IoT-integrated health monitoring system that uses ML to predict anomalies in patient vitals in real-time, sending instant alerts to medical personnel.",
+      "category": "AI/ML",
+      "tags": ["Python", "IoT", "Scikit-learn", "MQTT", "FastAPI"],
+      "gradient": "from-rose-600/20 to-red-600/20",
+      "codeUrl": "https://github.com/Nikshitha33",
+      "demoUrl": "#"
+    },
+    {
+      "id": 8,
+      "title": "NLP Sentiment Pipeline",
+      "description": "End-to-end NLP pipeline for multi-class sentiment analysis on social media data using fine-tuned BERT, deployed with a REST API and interactive dashboard.",
+      "category": "AI/ML",
+      "tags": ["Python", "BERT", "HuggingFace", "FastAPI", "React"],
+      "gradient": "from-indigo-600/20 to-violet-600/20",
+      "codeUrl": "https://github.com/Nikshitha33",
       "demoUrl": "#"
     }
   ],
@@ -182,9 +202,9 @@
     }
   ],
   "contact": {
-    "email": "nikshithaguddheti@gnail.com",
+    "email": "nikshithaguddheti@gmail.com",
     "linkedin": "https://www.linkedin.com/in/nikshitha-guddheti-875358333?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     "github": "https://github.com/Nikshitha33",
-    "resumeUrl": "#"
+    "resumeUrl": "/resume.pdf"
   }
 }

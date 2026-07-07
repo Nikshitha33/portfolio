@@ -53,9 +53,11 @@ interface PortfolioContextProps {
   data: PortfolioData | null;
   loading: boolean;
   updateData: (newData: PortfolioData) => void;
+  saveData: (newData: PortfolioData) => void;
   refreshData: () => Promise<void>;
 }
 
+const LS_KEY = "portfolio_custom_data";
 const PortfolioContext = createContext<PortfolioContextProps | null>(null);
 
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
@@ -64,10 +66,20 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
 
   const refreshData = async () => {
     try {
-      const res = await fetch("/portfolio.json?t=" + Date.now());
-      if (res.ok) {
-        const json = await res.json();
-        setData(json);
+      // Import the JSON directly as a Vite module — no public/ server fetch needed
+      const baseJson = (await import("../data/portfolio.json")) as unknown as PortfolioData;
+
+      // Layer any admin-saved overrides from localStorage on top
+      const saved = localStorage.getItem(LS_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved) as PortfolioData;
+          setData(parsed);
+        } catch {
+          setData(baseJson);
+        }
+      } else {
+        setData(baseJson);
       }
     } catch (e) {
       console.error("Failed to load portfolio data:", e);
@@ -76,7 +88,14 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  /** Update in-memory state only (not persisted) */
   const updateData = (newData: PortfolioData) => {
+    setData(newData);
+  };
+
+  /** Persist to localStorage so admin changes survive page reloads */
+  const saveData = (newData: PortfolioData) => {
+    localStorage.setItem(LS_KEY, JSON.stringify(newData));
     setData(newData);
   };
 
@@ -85,7 +104,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <PortfolioContext.Provider value={{ data, loading, updateData, refreshData }}>
+    <PortfolioContext.Provider value={{ data, loading, updateData, saveData, refreshData }}>
       {children}
     </PortfolioContext.Provider>
   );
